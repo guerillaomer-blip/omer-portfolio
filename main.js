@@ -153,7 +153,7 @@ const loaderEl = $('#loader'), recStart = $('#recStart'), recHome = $('#recHome'
 function finishLoading() {
   if (ready) return; ready = true;
   recStart.disabled = false;
-  $('#recHint').textContent = 'BAŞLAMAK İÇİN BAS // PRESS TO START';
+  $('#recHint').innerHTML = 'BAŞLAMAK İÇİN BAS<span class="en-part"> // PRESS TO START</span>';
   if (!inSite) recStart.focus({ preventScroll: true });
 }
 setTimeout(finishLoading, 9000); // safety: never keep REC locked on a slow connection
