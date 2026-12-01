@@ -23,8 +23,11 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow==11.3.0
       - name: Adobe Portfolio'dan içerik çek
+        id: fetch
+        continue-on-error: true      # Adobe erişilemezse site mevcut haliyle yayınlanmaya devam eder
         run: python3 tools/sync.py
       - name: Değişiklik varsa kaydet
+        if: steps.fetch.outcome == 'success'
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "portfolio-sync[bot]"
@@ -38,6 +41,7 @@ jobs:
 
   deploy:
     needs: sync
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
