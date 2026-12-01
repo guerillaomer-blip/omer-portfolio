@@ -1,0 +1,82 @@
+{
+  "_aciklama": "Site kategorileri. 'adobe' = Adobe Portfolio'daki sayfa adresi (omerigci.myportfolio.com/<adobe>). Sıra = sitedeki sıra. Başlık/müşteri metinlerini buradan değiştirebilirsin; sync.py bunları korur.",
+  "site": "https://omerigci.myportfolio.com",
+  "categories": [
+    {
+      "slug": "showreel",
+      "adobe": "showreel",
+      "title": "Showreel",
+      "sub": "Showreel",
+      "line": "75 saniyede altı yıl.",
+      "clients": "",
+      "fallback_videos": [
+        "HkxWsG_hj2K"
+      ]
+    },
+    {
+      "slug": "clinics",
+      "adobe": "clinics",
+      "title": "Sağlık & Dental",
+      "sub": "Healthcare & dental",
+      "line": "Klinikte sessizce bekliyorum.",
+      "clients": "Smiles Turkey · New Era Smile"
+    },
+    {
+      "slug": "establishment",
+      "adobe": "establishment",
+      "title": "Markalar & Mekânlar",
+      "sub": "Brands & spaces",
+      "line": "Bir mekânın ritmini okumak.",
+      "clients": "Sabuncu Baba · SMX · Soulven · Ozzywood · Sunprime"
+    },
+    {
+      "slug": "agencies",
+      "adobe": "agencies",
+      "title": "Ajans İş Birlikleri",
+      "sub": "Agency collaborations",
+      "line": "Restoran ve marka kampanyaları.",
+      "clients": "Ajans & prodüksiyon ekipleri"
+    },
+    {
+      "slug": "beauty-pageant",
+      "adobe": "beauty-pageant",
+      "title": "Moda & Güzellik",
+      "sub": "Fashion & pageants",
+      "line": "Sahne ışığı, podyum, o an.",
+      "clients": "Miss Eurasia · Eurasia Star"
+    },
+    {
+      "slug": "sports",
+      "adobe": "sports",
+      "title": "Spor",
+      "sub": "Sports",
+      "line": "Koşular ve organizasyonlar.",
+      "clients": "Koşu & spor organizasyonları"
+    },
+    {
+      "slug": "concerts",
+      "adobe": "concerts",
+      "title": "Müzik & Gece Hayatı",
+      "sub": "Music & nightlife",
+      "line": "Konserde ışığı kovalıyorum.",
+      "clients": "Orion Event · konserler · kulüpler"
+    },
+    {
+      "slug": "personal",
+      "adobe": "personal-taste",
+      "title": "Kişisel Projeler",
+      "sub": "Personal projects",
+      "line": "Kendi fikirlerim, kendi ritmim.",
+      "clients": "Kendi filmlerim"
+    },
+    {
+      "slug": "photographs",
+      "adobe": "showreel-kopyasi",
+      "title": "Fotoğraf",
+      "sub": "Photography",
+      "line": "Portre, ürün, etkinlik.",
+      "clients": "Portre · ürün · etkinlik · drone",
+      "extra_images_first": "assets/shots/*.jpg"
+    }
+  ]
+}

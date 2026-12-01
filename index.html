@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ömer İğci — Freelance Videograf & Fotoğrafçı</title>
+<meta name="description" content="Ömer İğci — Antalya merkezli freelance videograf ve fotoğrafçı. Konser, sağlık & dental, moda, otel, spor, marka ve kişisel film işleri. 2020 — ∞.">
+<meta property="og:title" content="Ömer İğci — Freelance Videograf & Fotoğrafçı">
+<meta property="og:description" content="Nereye gidersem gideyim, sırt çantamda hep aynı şey vardı: fotoğraf makinem.">
+<meta property="og:image" content="https://guerillaomer-blip.github.io/omer-portfolio/assets/fx2/og.jpg">
+<meta property="og:url" content="https://guerillaomer-blip.github.io/omer-portfolio/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://guerillaomer-blip.github.io/omer-portfolio/">
+<meta name="theme-color" content="#110e0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%23110e0d%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%224%22 fill=%22%23d9473b%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..500&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vf" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-top mono"><span class="rec"><b></b>REC</span><span>PORTFOLYO // PORTFOLIO</span></div>
+  <div class="ld-center">
+    <div class="ld-frame"><div class="loader-stack" id="loaderStack"></div></div>
+    <h1 class="ld-name script"><span class="o">Ö</span>mer<br><span class="red">İğci</span></h1>
+  </div>
+  <div class="ld-bot mono"><span>CAM A · FX2 · ISO 800</span><span id="loaderCount">[000]</span></div>
+</div>
+
+<!-- 3D SCENE -->
+<canvas id="scene"></canvas>
+
+<!-- HUD -->
+<header class="top">
+  <a href="#/" class="logo" aria-label="Ömer İğci — ana sayfa">
+    <span class="rec mono"><b></b>REC</span>
+    <span class="logo-word mono">ÖMER İĞCİ</span>
+  </a>
+  <nav class="nav mono">
+    <a href="#/works">İŞLER <em>// WORKS</em></a>
+    <a href="#/showreel">SHOWREEL</a>
+    <a href="#/about">HAKKIMDA <em>// ABOUT</em></a>
+    <a href="#/contact">İLETİŞİM <em>// CONTACT</em></a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Menü"><span></span><span></span></button>
+</header>
+
+<div class="hero-title">
+  <p class="mono red">› FREELANCE VİDEOGRAF &amp; FOTOĞRAFÇI // ANTALYA<span class="cursor-blk"></span></p>
+  <h1 class="script"><span class="o">Ö</span>mer <span class="red">İğci</span></h1>
+  <p class="quote">“Nereye gidersem gideyim, sırt çantamda hep aynı şey vardı: fotoğraf makinem.”</p>
+</div>
+
+<div class="hud-meta mono"><span>CAM A · FX2 · 35MM · ISO 800</span><span class="red">2020 — <span class="inf">∞</span></span></div>
+
+<div class="modes mono" id="modes">
+  <span class="modes-pill" id="modesPill"></span>
+  <button data-mode="rings">HALKA</button>
+  <button data-mode="spiral" class="active">SPİRAL</button>
+  <button data-mode="wall">DUVAR</button>
+</div>
+
+<div class="counter mono"><span class="red blink">●</span> <span id="tc">00:00:00:00</span> · <span id="counterAll">00</span> <a href="#/works">iş // works</a></div>
+
+<!-- CURSOR + LABEL -->
+<div id="cursor"></div>
+<div id="label"><span class="arr">↗</span><div><b id="labelTitle"></b><small id="labelSub"></small></div></div>
+
+<!-- WORKS -->
+<section class="panel" id="panel-works" aria-label="İşler">
+  <div class="panel-inner">
+    <div class="panel-head">
+      <div><p class="mono red kicker">› ALANLAR _ FIELDS</p><h2 class="script">Her işin <span class="red">dili başka.</span></h2></div>
+      <button class="close mono" data-close>KAPAT ✕</button>
+    </div>
+    <p class="lead">Konserde ışığı kovalıyorum, klinikte sessizce bekliyorum, düğünde o anı kaçırmamaya çalışıyorum. Aşağıdakiler en çok çalıştığım alanlar.</p>
+    <ul class="works-list" id="worksList"></ul>
+  </div>
+  <img class="works-preview" id="worksPreview" alt="">
+</section>
+
+<!-- PROJECT -->
+<section class="panel" id="panel-project" aria-label="Proje">
+  <div class="panel-inner">
+    <div class="panel-head">
+      <div><p class="mono red kicker" id="projSub" lang="en"></p><h2 class="display" id="projTitle"></h2><p class="proj-en" id="projEn"></p></div>
+      <button class="close mono" data-close>KAPAT ✕</button>
+    </div>
+    <div class="proj-meta mono"><span id="projCount"></span><span id="projClients"></span><span>ANTALYA — TÜRKİYE</span></div>
+    <div class="proj-grid" id="projGrid"></div>
+    <div class="proj-nav display"><a id="projPrev" href="#"></a><a id="projNext" href="#"></a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="panel" id="panel-about" aria-label="Hakkımda">
+  <div class="panel-inner about">
+    <div class="panel-head">
+      <p class="mono red kicker">› HAKKIMDA _ ABOUT</p>
+      <button class="close mono" data-close>KAPAT ✕</button>
+    </div>
+    <div class="about-grid">
+      <figure class="about-portrait">
+        <img src="assets/me/neon.jpg" alt="Ömer İğci portresi">
+        <figcaption class="mono"><span>CAM A · 35MM · ISO 800</span><span class="red">SELF PORTRAIT</span></figcaption>
+      </figure>
+      <div class="about-text">
+        <h2 class="script">Merhaba,<br><span class="red">ben <span class="o">Ö</span>mer.</span></h2>
+        <p>Kariyerimin fotoğrafçılık ve videografi üzerine kurulacağını ilk başta bilmiyordum. Süleyman Demirel Üniversitesi Arkeoloji Bölümü'nden mezun oldum. Üniversite yıllarımın ve sonrasının önemli bir bölümünde farklı mekânlarda barmenlik ve baristalık yaptım. Farklı şehirlerde çalıştım, birbirinden farklı insanlarla tanıştım, yüzlerce hikâyenin küçük bir parçasına denk geldim.</p>
+        <p>Ama nereye gidersem gideyim, sırt çantamda hep aynı şey vardı: <b>fotoğraf makinem.</b> Yaklaşık 10 yıl önce bir tutku olarak başlayan fotoğrafçılık, zamanla hayatımın merkezine yerleşti. Son 6 yıldır bu tutkuyu freelance olarak, fotoğraf ve video işleriyle sürdürüyorum.</p>
+        <p>Bugün yaptığım iş benim için yalnızca bir görüntü üretmek değil. İnsanları, mekânları ve markaları gözlemleyip hikâyelerini doğru bir görsel dille anlatmaya çalışıyorum. Arkeolojinin bana kazandırdığı detaylara dikkat etme ve hikâyeleri geçmişten bugüne okuma alışkanlığının kadrajımın arkasında hâlâ bir karşılığı olduğuna inanıyorum.</p>
+        <p>Sosyal medya, içerik üretimi ve dijital iletişim tarafında da kendimi geliştirmeye devam ediyorum. Çünkü benim için iyi bir iş, sadece iyi görünmekle değil, <b class="red">bir şey hissettirmekle başlıyor.</b></p>
+        <p class="en">Archaeology graduate, former bartender and barista. Photography started as a passion about ten years ago; for the last six years I've been working as a freelance photographer and videographer. For me, good work doesn't start with looking good. It starts with making you feel something.</p>
+        <div class="stats">
+          <div><b class="display">10 YIL</b><span>fotoğrafla<br><i>with a camera</i></span></div>
+          <div><b class="display">6 YIL</b><span>freelance, profesyonel<br><i>freelance, pro</i></span></div>
+          <div><b class="display">50+</b><span>proje<br><i>projects</i></span></div>
+        </div>
+        <p class="mono red kicker">NELER YAPIYORUM // WHAT I DO</p>
+        <ul class="chips">
+          <li>Video çekimi</li><li>Fotoğraf</li><li>Drone</li><li>Kurgu</li><li>Renk</li><li>Ses tasarımı</li><li>Sosyal medya içeriği</li><li>Dijital iletişim</li><li>Yapay zekâ destekli efektler</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="mono red kicker">› DENEYİM & EĞİTİM _ EXPERIENCE</p>
+      <h3 class="script">Kameraya giden <span class="red">yol.</span></h3>
+      <div class="exp-grid">
+        <ol class="timeline">
+          <li><span class="mono red">2020 — BUGÜN</span><div><h4>Freelance videograf &amp; fotoğrafçı</h4><p>Konserler, kulüpler, düğünler, güzellik yarışmaları, oteller, restoranlar, klinikler ve spor organizasyonları. Çoğu işte fikirden teslime kadar tek başıma çalışıyorum; büyük projelerde ajanslar ve prodüksiyon ekipleriyle birlikte. Dental ve sağlık turizmi tarafında Smiles Turkey ve New Era Smile gibi kliniklerle uzun soluklu işler yaptım.</p><p class="en">Concerts, clubs, weddings, pageants, hotels, restaurants, clinics and sports. Usually solo from idea to delivery; on bigger jobs, with agencies and crews.</p></div></li>
+          <li><span class="mono red">~2016 — <span class="inf">∞</span></span><div><h4>Sırt çantasındaki fotoğraf makinesi</h4><p>Yaklaşık 10 yıl önce hobi olarak başladı. Gittiğim her şehre, çalıştığım her mekâna kameram da geldi. Zamanla hobi olmaktan çıktı, hayatımın merkezine yerleşti.</p></div></li>
+          <li><span class="mono red">ÜNİVERSİTE VE SONRASI</span><div><h4>Barmenlik &amp; baristalık</h4><p>Farklı mekânlarda, farklı şehirlerde çalıştım. İnsanlarla konuşmayı, bir mekânın ritmini okumayı ve yüzlerce küçük hikâyeye kulak vermeyi orada öğrendim. Bugün bir mekânı ya da bir markayı çekerken o yılların çok işime yaradığını görüyorum.</p></div></li>
+          <li><span class="mono red">LİSANS</span><div><h4>Süleyman Demirel Üniversitesi — Arkeoloji</h4><p>Detaylara dikkat etmeyi ve hikâyeleri geçmişten bugüne okumayı buradan getirdim. Kadrajın arkasında hâlâ bir arkeolog gibi bakıyorum.</p></div></li>
+        </ol>
+        <figure class="exp-photo"><img src="assets/me/sunset.jpg" alt="Gün batımında kamerayla"><figcaption class="mono">SAHA · ON LOCATION</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block how">
+      <p class="mono red kicker">› NASIL ÇALIŞIYORUM _ HOW I WORK</p>
+      <h3 class="script"><span class="o">Ö</span>nce dinlerim, <span class="red">sonra çekerim.</span></h3>
+      <div class="gear">
+        <div><p class="mono red">EKİPMAN // GEAR</p>
+          <dl><dt>Sony sinema &amp; Alpha gövdeler</dt><dd>Video</dd><dt>Fujifilm</dt><dd>Fotoğraf &amp; video</dd><dt>DJI drone</dt><dd>Havadan 4K</dd><dt>Kablosuz mikrofon &amp; ışık</dt><dd>Ses &amp; ışık</dd></dl></div>
+        <div><p class="mono red">YAZILIM // SOFTWARE</p>
+          <dl><dt>DaVinci Resolve</dt><dd>Kurgu · renk · Fusion</dd><dt>Adobe Premiere Pro</dt><dd>Kurgu</dd><dt>Yapay zekâ video araçları</dt><dd>Efekt &amp; geçiş</dd><dt>Fotoğraf düzenleme</dt><dd>Rötuş</dd></dl></div>
+      </div>
+      <p class="mono red kicker">BİR İŞİN YOLCULUĞU // PROCESS</p>
+      <ol class="process mono"><li><b>01</b> Dinlerim</li><li><b>02</b> Planlarım</li><li><b>03</b> Çekerim</li><li><b>04</b> Kurgularım</li><li><b>05</b> Renk &amp; ses</li><li><b>06</b> Teslim ederim</li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="panel" id="panel-contact" aria-label="İletişim">
+  <div class="panel-inner contact">
+    <div class="panel-head">
+      <p class="mono red kicker">› İLETİŞİM _ CONTACT</p>
+      <button class="close mono" data-close>KAPAT ✕</button>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <h2 class="script">Bir sonraki hikâye<br><span class="red">seninki olsun.</span></h2>
+        <p class="mono let">LET THE NEXT STORY BE YOURS.<span class="cursor-blk"></span></p>
+        <div class="cards">
+          <a href="tel:+905394017964"><small class="mono">TELEFON / PHONE</small>0539 401 79 64</a>
+          <a href="mailto:omerigcii@gmail.com"><small class="mono">E-POSTA / MAIL</small>omerigcii@gmail.com</a>
+          <a href="https://www.instagram.com/omerigciv/" target="_blank" rel="noopener"><small class="mono">INSTAGRAM</small>@omerigciv ↗</a>
+          <a href="https://vimeo.com/user186756558" target="_blank" rel="noopener"><small class="mono">VIMEO</small>Vimeo ↗</a>
+          <a href="https://www.youtube.com/@omerigcivg" target="_blank" rel="noopener"><small class="mono">YOUTUBE</small>@omerigcivg ↗</a>
+          <a href="https://www.linkedin.com/in/%C3%B6mer-i%C4%9Fci-023651237/" target="_blank" rel="noopener"><small class="mono">LINKEDIN</small>Ömer İğci ↗</a>
+          <div><small class="mono">KONUM / BASED IN</small>Antalya, Türkiye</div>
+          <div><small class="mono">SEYAHAT / TRAVEL</small>Seyahat engelim yok</div>
+        </div>
+      </div>
+      <figure class="polaroid"><img src="assets/me/tux.jpg" alt="Ömer İğci"><figcaption class="mono">BEN · 2026</figcaption></figure>
+    </div>
+    <p class="mono stop"><span class="red blink">●</span> STOP · <span id="tcStop">00:01:15:18</span></p>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" aria-hidden="true">
+  <button class="close mono lb-close" id="lbClose">KAPAT ✕</button>
+  <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Önceki">←</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-arrow lb-next" id="lbNext" aria-label="Sonraki">→</button>
+  <div class="lb-cap mono" id="lbCap"></div>
+</div>
+
+<script src="data.js?v=1796116390"></script>
+<script type="module" src="main.js?v=14"></script>
+</body>
+</html>
