@@ -153,7 +153,7 @@ const loaderEl = $('#loader'), recStart = $('#recStart'), recHome = $('#recHome'
 function finishLoading() {
   if (ready) return; ready = true;
   recStart.disabled = false;
-  $('#recHint').innerHTML = 'BAŞLAMAK İÇİN BAS<span class="en-part"> // PRESS TO START</span>';
+  $('#recHint').innerHTML = 'BAŞLAMAK İÇİN BAS<span class="en-part">PRESS TO START</span>';
   if (!inSite) recStart.focus({ preventScroll: true });
 }
 setTimeout(finishLoading, 9000); // safety: never keep REC locked on a slow connection
@@ -177,6 +177,20 @@ function backToStart() {
   setTimeout(() => recStart.focus({ preventScroll: true }), 80);   // after the screen becomes visible
 }
 recStart.addEventListener('click', enterSite);
+/* size + place the REC button under the "ğc" of İğci (min width keeps the label readable) */
+function placeRec() {
+  const gc = $('#ldGc'), side = recStart.parentElement;
+  if (!gc || !side) return;
+  const g = gc.getBoundingClientRect(), sd = side.getBoundingClientRect();
+  if (!g.width) return;
+  recStart.style.setProperty('--rec-w', '0px');
+  const w = Math.max(g.width, innerWidth < 860 ? 150 : 120);
+  recStart.style.setProperty('--rec-w', w + 'px');
+  recStart.style.setProperty('--rec-x', Math.max(0, g.left + g.width / 2 - sd.left - w / 2) + 'px');
+}
+document.fonts.ready.then(placeRec);
+addEventListener('resize', placeRec);
+placeRec();
 recHome.addEventListener('click', backToStart);
 addEventListener('keydown', e => {
   if (!inSite && ready && (e.key === 'Enter' || e.key === ' ') && document.activeElement !== recStart) { e.preventDefault(); enterSite(); }

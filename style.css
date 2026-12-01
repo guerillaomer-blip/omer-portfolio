@@ -68,21 +68,22 @@ body::after{content:"";position:fixed;inset:0;z-index:89;pointer-events:none;bac
 .loader-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:saturate(.85) contrast(1.05)}
 .loader-stack img.on{opacity:1}
 .ld-name{font-size:clamp(56px,9vw,130px);line-height:.95}
-.ld-side{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.ld-side{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 
 /* REC start button (intro) */
-.rec-btn{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:rgba(236,228,218,.03);transition:border-color .4s,background .4s,opacity .4s,transform .3s;cursor:pointer}
+.rec-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 10px 5px 5px;white-space:nowrap;width:var(--rec-w,auto);margin-left:var(--rec-x,0px);border:1px solid var(--line);border-radius:999px;background:rgba(236,228,218,.03);transition:border-color .4s,background .4s,opacity .4s,transform .3s;cursor:pointer}
 .rec-btn:disabled{opacity:.35;cursor:default}
 .rec-btn:not(:disabled):hover{border-color:var(--red);background:rgba(217,71,59,.08);transform:scale(1.03)}
 .rec-btn:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.rec-ring{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;flex:none}
-.rec-dot{display:block;width:24px;height:24px;border-radius:50%;background:var(--red);transition:transform .25s,border-radius .25s}
+.rec-ring{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;flex:none}
+.rec-dot{display:block;width:18px;height:18px;border-radius:50%;background:var(--red);transition:transform .25s,border-radius .25s}
 .rec-btn:not(:disabled) .rec-dot{animation:recPulse 1.4s ease-in-out infinite}
 .rec-btn:not(:disabled):active .rec-dot{transform:scale(.8)}
 @keyframes recPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,71,59,.55)}50%{box-shadow:0 0 0 8px rgba(217,71,59,0)}}
-.rec-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
-.rec-text b{font-weight:400;font-size:15px;letter-spacing:.12em}
-.rec-text small{font-size:10px;color:var(--muted)}
+.rec-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.rec-text b{font-weight:400;font-size:13px;letter-spacing:.12em}
+.rec-text small{font-size:8.5px;line-height:1.35;color:var(--muted)}
+.rec-text .en-part{display:block;opacity:.75}
 .rec-btn:not(:disabled) .rec-text small{color:var(--red)}
 
 /* REC back-to-start button (bottom right) */
@@ -276,9 +277,8 @@ body.moved #cursor{opacity:1}
   .lb-close{top:22px;right:22px}
   .lb-cap{left:22px;bottom:40px;max-width:45vw}
   .ld-center{flex-direction:column;gap:28px}
-  .ld-side{align-items:center;gap:24px}
+  .ld-side{align-items:flex-start;gap:18px}
   .ld-name{text-align:center}
-  .rec-ring{width:34px;height:34px}.rec-dot{width:22px;height:22px}
-  .rec-text .en-part{display:none}
+
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
