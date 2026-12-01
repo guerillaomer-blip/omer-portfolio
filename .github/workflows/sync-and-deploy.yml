@@ -1,47 +1,20 @@
-name: Adobe senkron + yayın
+name: Yayın (GitHub Pages)
+
+# Adobe Portfolio senkronu Ömer'in Mac'inde çalışır (Adobe, GitHub sunucularını 403 ile engelliyor):
+#   ~/Library/Application Support/omer-portfolio-sync/run.sh  — 4 saatte bir (launchd)
+# Değişiklik olunca buraya gönderir; bu iş akışı da siteyi yayınlar.
 
 on:
-  schedule:
-    - cron: "0 0 * * *"      # her gece 03:00 (Türkiye) — Adobe Portfolio'yu kontrol et
-  workflow_dispatch:          # GitHub'da "Run workflow" ile elle de çalıştırılabilir
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  sync:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install pillow==11.3.0
-      - name: Adobe Portfolio'dan içerik çek
-        id: fetch
-        continue-on-error: true      # Adobe erişilemezse site mevcut haliyle yayınlanmaya devam eder
-        run: python3 tools/sync.py
-      - name: Değişiklik varsa kaydet
-        if: steps.fetch.outcome == 'success'
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "portfolio-sync[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "Adobe Portfolio senkronu: $(date -u +%Y-%m-%d)"
-            git push
-          else
-            echo "Değişiklik yok."
-          fi
-
   deploy:
-    needs: sync
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -51,8 +24,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
