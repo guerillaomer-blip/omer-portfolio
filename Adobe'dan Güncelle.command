@@ -13,5 +13,5 @@ else
 fi
 cd "$(dirname "$0")" && git pull -q --rebase 2>/dev/null
 echo
-echo "Canlı site: https://omerigci.com/"
+echo "Canlı site: https://guerillaomer-blip.github.io/omer-portfolio/"
 read -n 1 -s -r -p "Kapatmak için bir tuşa bas…"
