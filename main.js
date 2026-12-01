@@ -32,11 +32,16 @@ const loaderStack = $('#loaderStack');
 const loaderImgs = cardsData.slice(0, 14).map(c => {
   const im = new Image(); im.src = c.src; loaderStack.appendChild(im); return im;
 });
-let loaderIdx = 0;
-const loaderTimer = setInterval(() => {
-  loaderImgs.forEach(i => i.classList.remove('on'));
-  loaderImgs[loaderIdx++ % loaderImgs.length].classList.add('on');
-}, 140);
+let loaderIdx = 0, loaderTimer = null;
+function startFlip() {
+  if (loaderTimer) return;
+  loaderTimer = setInterval(() => {
+    loaderImgs.forEach(i => i.classList.remove('on'));
+    loaderImgs[loaderIdx++ % loaderImgs.length].classList.add('on');
+  }, 140);
+}
+function stopFlip() { clearInterval(loaderTimer); loaderTimer = null; }
+startFlip();
 
 /* ---------- three setup ---------- */
 const canvas = $('#scene');
@@ -142,16 +147,40 @@ function tick() {
   $('#loaderCount').textContent = `[${String(p).padStart(3, '0')}]`;
   if (loaded >= total) finishLoading();
 }
-let started = false;
+/* Intro screen stays until the visitor presses REC; the corner REC brings it back. */
+let ready = false, inSite = false;
+const loaderEl = $('#loader'), recStart = $('#recStart'), recHome = $('#recHome');
 function finishLoading() {
-  if (started) return; started = true;
-  setTimeout(() => {
-    clearInterval(loaderTimer);
-    $('#loader').classList.add('done');
-    introT = 0;
-  }, 500);
+  if (ready) return; ready = true;
+  recStart.disabled = false;
+  $('#recHint').textContent = 'BAŞLAMAK İÇİN BAS // PRESS TO START';
+  if (!inSite) recStart.focus({ preventScroll: true });
 }
-setTimeout(finishLoading, 9000); // safety
+setTimeout(finishLoading, 9000); // safety: never keep REC locked on a slow connection
+function enterSite() {
+  if (!ready || inSite) return;
+  inSite = true;
+  loaderEl.classList.add('done');
+  stopFlip();
+  introT = 0; introStart = 0;          // cards fly out from the centre
+  tcStart = performance.now();          // the timecode starts "recording"
+}
+function backToStart() {
+  if (!inSite) return;
+  inSite = false;
+  if (location.hash && location.hash !== '#/') location.hash = '#/';
+  closeLightbox(true);
+  introT = -1; introStart = 0;          // cards gather back to the centre
+  tcStart = 0;
+  loaderEl.classList.remove('done');
+  startFlip();
+  setTimeout(() => recStart.focus({ preventScroll: true }), 80);   // after the screen becomes visible
+}
+recStart.addEventListener('click', enterSite);
+recHome.addEventListener('click', backToStart);
+addEventListener('keydown', e => {
+  if (!inSite && ready && (e.key === 'Enter' || e.key === ' ') && document.activeElement !== recStart) { e.preventDefault(); enterSite(); }
+});
 
 /* ---------- layouts ---------- */
 let mode = 'spiral';
@@ -291,7 +320,7 @@ function clickCard() {
 }
 
 /* ---------- animation loop ---------- */
-let introT = -1, introStart = 0;
+let introT = -1, introStart = 0, tcStart = 0;
 const clock = new THREE.Clock();
 const easeOut = t => 1 - Math.pow(1 - t, 3);
 function animate() {
@@ -482,10 +511,10 @@ addEventListener('keydown', e => {
 
 route();
 
-/* ---------- timecode (24fps) ---------- */
-const tcEl = $('#tc'); const t0 = performance.now();
+/* ---------- timecode (24fps), runs from the moment REC is pressed ---------- */
+const tcEl = $('#tc');
 setInterval(() => {
-  const f = Math.floor((performance.now() - t0) / 1000 * 24);
+  const f = tcStart ? Math.floor((performance.now() - tcStart) / 1000 * 24) : 0;
   const ff = f % 24, ss = Math.floor(f / 24) % 60, mm = Math.floor(f / 1440) % 60, hh = Math.floor(f / 86400);
   tcEl.textContent = [hh, mm, ss, ff].map(n => String(n).padStart(2, '0')).join(':');
 }, 1000 / 24);

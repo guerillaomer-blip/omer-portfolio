@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..500&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=17">
 <script type="importmap">
 { "imports": {
   "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
@@ -35,7 +35,13 @@
   <div class="ld-top mono"><span class="rec"><b></b>REC</span><span>PORTFOLYO // PORTFOLIO</span></div>
   <div class="ld-center">
     <div class="ld-frame"><div class="loader-stack" id="loaderStack"></div></div>
-    <h1 class="ld-name script"><span class="o">Ö</span>mer<br><span class="red">İğci</span></h1>
+    <div class="ld-side">
+      <h1 class="ld-name script"><span class="o">Ö</span>mer<br><span class="red">İğci</span></h1>
+      <button class="rec-btn" id="recStart" type="button" disabled aria-label="Kayda başla — siteye gir">
+        <span class="rec-ring"><span class="rec-dot"></span></span>
+        <span class="rec-text mono"><b>REC</b><small id="recHint">YÜKLENİYOR… // LOADING</small></span>
+      </button>
+    </div>
   </div>
   <div class="ld-bot mono"><span>CAM A · FX2 · ISO 800</span><span id="loaderCount">[000]</span></div>
 </div>
@@ -73,6 +79,7 @@
   <button data-mode="wall">DUVAR</button>
 </div>
 
+<button class="rec-home mono" id="recHome" type="button" aria-label="Başlangıç ekranına dön" title="Başlangıç ekranına dön"><span class="rec-dot"></span>REC</button>
 <div class="counter mono"><span class="red blink">●</span> <span id="tc">00:00:00:00</span> · <span id="counterAll">00</span> <a href="#/works">iş // works</a></div>
 
 <!-- CURSOR + LABEL -->
@@ -203,6 +210,6 @@
 </div>
 
 <script src="data.js?v=1796116390"></script>
-<script type="module" src="main.js?v=14"></script>
+<script type="module" src="main.js?v=17"></script>
 </body>
 </html>
